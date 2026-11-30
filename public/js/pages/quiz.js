@@ -101,54 +101,54 @@ function montarRodada() {
 
 function mostrarPergunta() {
     let pergunta = rodada[indiceAtual];
-    let imagem = document.getElementById("imagem-pergunta");
-    let simbolo = document.getElementById("simbolo-curiosidade");
+    let imagem = imagem_pergunta;
+    let simbolo = simbolo_curiosidade;
 
-    document.getElementById("progresso-texto").textContent = "Pergunta " + (indiceAtual + 1) + " de " + rodada.length;
-    document.getElementById("pontos-parciais").textContent = acertos + " acerto(s)";
-    document.getElementById("progresso-barra").style.width = Math.round((indiceAtual + 1) / rodada.length * 100) + "%";
-    document.getElementById("enunciado").textContent = pergunta.enunciado;
-    document.getElementById("mensagem-resposta").textContent = "";
-    document.getElementById("mensagem-resposta").className = "form-note";
+    progresso_texto.textContent = "Pergunta " + (indiceAtual + 1) + " de " + rodada.length;
+    pontos_parciais.textContent = acertos + " acerto(s)";
+    progresso_barra.style.width = Math.round((indiceAtual + 1) / rodada.length * 100) + "%";
+    enunciado.textContent = pergunta.enunciado;
+    mensagem_resposta.textContent = "";
+    mensagem_resposta.className = "form-note";
 
     let pokemonDaPergunta = buscarNoCatalogo(pergunta.idPokemon);
     imagem.classList.add("silhueta");
     imagem.src = "images/pokemon/" + pokemonDaPergunta.imagem;
 
     if (pergunta.tipo == "silhueta") {
-        document.getElementById("tipo-pergunta").textContent = "Silhueta";
+        tipo_pergunta.textContent = "Silhueta";
         imagem.style.display = "block";
         simbolo.style.display = "none";
     } else {
-        document.getElementById("tipo-pergunta").textContent = "Curiosidade";
+        tipo_pergunta.textContent = "Curiosidade";
         imagem.style.display = "none";
         simbolo.style.display = "block";
     }
 
     for (let i = 0; i < 4; i++) {
-        let botao = document.getElementById("alternativa-" + i);
+        let botao = document.getElementById("alternativa_" + i);
         botao.querySelector(".texto-alternativa").textContent = pergunta.alternativas[i];
         botao.classList.remove("selected", "certa", "errada");
         botao.disabled = false;
     }
 
     alternativaEscolhida = -1;
-    document.getElementById("botao-confirmar").disabled = true;
-    document.getElementById("botao-confirmar").style.display = "inline-flex";
-    document.getElementById("botao-proxima").style.display = "none";
+    botao_confirmar.disabled = true;
+    botao_confirmar.style.display = "inline-flex";
+    botao_proxima.style.display = "none";
 }
 
 function escolherAlternativa(indice) {
     alternativaEscolhida = indice;
     for (let i = 0; i < 4; i++) {
-        let botao = document.getElementById("alternativa-" + i);
+        let botao = document.getElementById("alternativa_" + i);
         if (i == indice) {
             botao.classList.add("selected");
         } else {
             botao.classList.remove("selected");
         }
     }
-    document.getElementById("botao-confirmar").disabled = false;
+    botao_confirmar.disabled = false;
 }
 
 function confirmarResposta() {
@@ -158,7 +158,7 @@ function confirmarResposta() {
 
     let pergunta = rodada[indiceAtual];
     let escolhida = pergunta.alternativas[alternativaEscolhida];
-    let mensagem = document.getElementById("mensagem-resposta");
+    let mensagem = mensagem_resposta;
 
     if (escolhida == pergunta.resposta) {
         acertos++;
@@ -172,7 +172,7 @@ function confirmarResposta() {
     }
 
     for (let i = 0; i < 4; i++) {
-        let botao = document.getElementById("alternativa-" + i);
+        let botao = document.getElementById("alternativa_" + i);
         botao.disabled = true;
         if (pergunta.alternativas[i] == pergunta.resposta) {
             botao.classList.add("certa");
@@ -181,13 +181,13 @@ function confirmarResposta() {
         }
     }
 
-    let imagem = document.getElementById("imagem-pergunta");
+    let imagem = imagem_pergunta;
     imagem.classList.remove("silhueta");
     imagem.style.display = "block";
-    document.getElementById("simbolo-curiosidade").style.display = "none";
+    simbolo_curiosidade.style.display = "none";
 
-    document.getElementById("botao-confirmar").style.display = "none";
-    let botaoProxima = document.getElementById("botao-proxima");
+    botao_confirmar.style.display = "none";
+    let botaoProxima = botao_proxima;
     botaoProxima.style.display = "inline-flex";
     if (indiceAtual == rodada.length - 1) {
         botaoProxima.textContent = "Ver resultado";
@@ -206,8 +206,8 @@ function proximaPergunta() {
 }
 
 function finalizarQuiz() {
-    document.getElementById("tela-pergunta").style.display = "none";
-    document.getElementById("mensagem-quiz").textContent = "Salvando seu resultado...";
+    tela_pergunta.style.display = "none";
+    mensagem_quiz.textContent = "Salvando seu resultado...";
 
     fetch("/api/quiz/tentativa", {
         method: "POST",
@@ -229,19 +229,19 @@ function finalizarQuiz() {
             mostrarResultado(resultado.pontos, resultado.novos);
         })
         .catch(function () {
-            document.getElementById("mensagem-quiz").textContent = "Não foi possível salvar a partida. Tente jogar novamente.";
+            mensagem_quiz.textContent = "Não foi possível salvar a partida. Tente jogar novamente.";
         });
 }
 
 function mostrarResultado(pontos, novos) {
-    let lista = document.getElementById("lista-novos");
-    let molde = document.getElementById("molde-novo");
+    let lista = lista_novos;
+    let molde = molde_novo;
 
-    document.getElementById("mensagem-quiz").textContent = "";
-    document.getElementById("resultado-pontos").textContent = pontos;
-    document.getElementById("resultado-acertos").textContent = acertos;
-    document.getElementById("resultado-erros").textContent = erros;
-    document.getElementById("resultado-precisao").textContent = Math.round(acertos / (acertos + erros) * 100) + "%";
+    mensagem_quiz.textContent = "";
+    resultado_pontos.textContent = pontos;
+    resultado_acertos.textContent = acertos;
+    resultado_erros.textContent = erros;
+    resultado_precisao.textContent = Math.round(acertos / (acertos + erros) * 100) + "%";
 
     lista.textContent = "";
     for (let i = 0; i < novos.length; i++) {
@@ -253,12 +253,12 @@ function mostrarResultado(pontos, novos) {
     }
 
     if (novos.length == 0) {
-        document.getElementById("sem-novos").style.display = "block";
+        sem_novos.style.display = "block";
     } else {
-        document.getElementById("sem-novos").style.display = "none";
+        sem_novos.style.display = "none";
     }
 
-    document.getElementById("tela-resultado").style.display = "block";
+    tela_resultado.style.display = "block";
 }
 
 function jogarNovamente() {
@@ -267,8 +267,8 @@ function jogarNovamente() {
     erros = 0;
     idsAcertados = [];
     montarRodada();
-    document.getElementById("tela-resultado").style.display = "none";
-    document.getElementById("tela-pergunta").style.display = "block";
+    tela_resultado.style.display = "none";
+    tela_pergunta.style.display = "block";
     mostrarPergunta();
 }
 
@@ -282,11 +282,11 @@ function carregarCatalogo() {
         })
         .then(function (dados) {
             catalogo = dados;
-            document.getElementById("tela-carregando").style.display = "none";
+            tela_carregando.style.display = "none";
             jogarNovamente();
         })
         .catch(function () {
-            document.getElementById("tela-carregando").textContent = "Não foi possível carregar o quiz.";
+            tela_carregando.textContent = "Não foi possível carregar o quiz.";
         });
 }
 

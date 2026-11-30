@@ -17,8 +17,8 @@
         <a href="/painel.html">Painel</a>
         <a href="/pokedex.html">Pokédex</a>
         <a href="/quiz.html" aria-current="page">Quiz</a>
-        <span id="menu-visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
-        <span id="menu-treinador" style="display:none"><span class="nav-user" id="menu-usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
+        <span id="menu_visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
+        <span id="menu_treinador" style="display:none"><span class="nav-user" id="menu_usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
       </nav>
     </div>
   </header>
@@ -31,51 +31,51 @@
     </div>
 
     <section class="quiz-card">
-      <div id="tela-carregando" class="empty-state">Preparando seu desafio...</div>
+      <div id="tela_carregando" class="empty-state">Preparando seu desafio...</div>
 
-      <div id="tela-pergunta" style="display:none">
+      <div id="tela_pergunta" style="display:none">
         <div class="quiz-progress">
-          <div class="quiz-progress-row"><span id="progresso-texto"></span><span id="pontos-parciais"></span></div>
-          <div class="progress-track"><div class="progress-fill" id="progresso-barra"></div></div>
+          <div class="quiz-progress-row"><span id="progresso_texto"></span><span id="pontos_parciais"></span></div>
+          <div class="progress-track"><div class="progress-fill" id="progresso_barra"></div></div>
         </div>
         <div class="quiz-content">
           <div class="quiz-art">
-            <img id="imagem-pergunta" class="imagem-pergunta" alt="">
-            <span id="simbolo-curiosidade" class="simbolo-curiosidade">?</span>
+            <img id="imagem_pergunta" class="imagem-pergunta" alt="">
+            <span id="simbolo_curiosidade" class="simbolo-curiosidade">?</span>
           </div>
           <div class="quiz-question">
-            <p class="eyebrow" id="tipo-pergunta"></p>
+            <p class="eyebrow" id="tipo_pergunta"></p>
             <h2 id="enunciado"></h2>
             <div class="quiz-options">
-              <button class="quiz-option" id="alternativa-0" onclick="escolherAlternativa(0)"><span class="quiz-option-letter">A</span><span class="texto-alternativa"></span></button>
-              <button class="quiz-option" id="alternativa-1" onclick="escolherAlternativa(1)"><span class="quiz-option-letter">B</span><span class="texto-alternativa"></span></button>
-              <button class="quiz-option" id="alternativa-2" onclick="escolherAlternativa(2)"><span class="quiz-option-letter">C</span><span class="texto-alternativa"></span></button>
-              <button class="quiz-option" id="alternativa-3" onclick="escolherAlternativa(3)"><span class="quiz-option-letter">D</span><span class="texto-alternativa"></span></button>
+              <button class="quiz-option" id="alternativa_0" onclick="escolherAlternativa(0)"><span class="quiz-option-letter">A</span><span class="texto-alternativa"></span></button>
+              <button class="quiz-option" id="alternativa_1" onclick="escolherAlternativa(1)"><span class="quiz-option-letter">B</span><span class="texto-alternativa"></span></button>
+              <button class="quiz-option" id="alternativa_2" onclick="escolherAlternativa(2)"><span class="quiz-option-letter">C</span><span class="texto-alternativa"></span></button>
+              <button class="quiz-option" id="alternativa_3" onclick="escolherAlternativa(3)"><span class="quiz-option-letter">D</span><span class="texto-alternativa"></span></button>
             </div>
-            <p class="form-note" id="mensagem-resposta"></p>
+            <p class="form-note" id="mensagem_resposta"></p>
             <div class="quiz-actions">
-              <button class="btn btn-dark" id="botao-confirmar" onclick="confirmarResposta()" disabled>Confirmar resposta</button>
-              <button class="btn btn-yellow" id="botao-proxima" onclick="proximaPergunta()" style="display:none">Próxima pergunta</button>
+              <button class="btn btn-dark" id="botao_confirmar" onclick="confirmarResposta()" disabled>Confirmar resposta</button>
+              <button class="btn btn-yellow" id="botao_proxima" onclick="proximaPergunta()" style="display:none">Próxima pergunta</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="tela-resultado" style="display:none">
+      <div id="tela_resultado" style="display:none">
         <div class="result-banner">
           <p class="eyebrow">Partida concluída</p>
-          <h2><span id="resultado-pontos"></span> pontos</h2>
+          <h2><span id="resultado_pontos"></span> pontos</h2>
           <p>Seu resultado foi registrado no painel.</p>
         </div>
         <div class="result-stats">
-          <div><strong id="resultado-acertos"></strong><small>Acertos</small></div>
-          <div><strong id="resultado-erros"></strong><small>Erros</small></div>
-          <div><strong id="resultado-precisao"></strong><small>Precisão</small></div>
+          <div><strong id="resultado_acertos"></strong><small>Acertos</small></div>
+          <div><strong id="resultado_erros"></strong><small>Erros</small></div>
+          <div><strong id="resultado_precisao"></strong><small>Precisão</small></div>
         </div>
         <div class="result-content">
           <p class="eyebrow">Novas descobertas</p>
-          <p class="muted" id="sem-novos">Nenhum Pokémon novo desta vez. Continue jogando!</p>
-          <div class="recent-grid" id="lista-novos"></div>
+          <p class="muted" id="sem_novos">Nenhum Pokémon novo desta vez. Continue jogando!</p>
+          <div class="recent-grid" id="lista_novos"></div>
           <p class="botoes-resultado">
             <a class="btn btn-dark" href="/pokedex.html">Ver minha Pokédex</a>
             <button class="btn btn-yellow" onclick="jogarNovamente()">Jogar novamente</button>
@@ -83,11 +83,11 @@
         </div>
       </div>
 
-      <p class="form-note text-center" id="mensagem-quiz"></p>
+      <p class="form-note text-center" id="mensagem_quiz"></p>
     </section>
   </main>
 
-  <template id="molde-novo">
+  <template id="molde_novo">
     <div class="mini-pokemon">
       <img class="novo-imagem" alt="">
       <strong class="novo-nome"></strong>

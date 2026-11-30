@@ -4,8 +4,8 @@ let corTurquesa = "#2ec4b6";
 let corMostarda = "#e9b44c";
 
 function carregarPainel() {
-    document.getElementById("painel-nome").textContent = sessionStorage.NOME_TREINADOR;
-    document.getElementById("painel-usuario").textContent = "@" + sessionStorage.USUARIO_TREINADOR;
+    painel_nome.textContent = sessionStorage.NOME_TREINADOR;
+    painel_usuario.textContent = "@" + sessionStorage.USUARIO_TREINADOR;
 
     fetch("/api/treinadores/painel/" + sessionStorage.ID_TREINADOR)
         .then(function (resposta) {
@@ -23,7 +23,7 @@ function carregarPainel() {
             mostrarFavoritos(dados.colecao);
         })
         .catch(function () {
-            document.getElementById("mensagem-painel").textContent = "Não foi possível carregar o painel.";
+            mensagem_painel.textContent = "Não foi possível carregar o painel.";
         });
 }
 
@@ -39,23 +39,23 @@ function mostrarNumeros(estatisticas) {
         precisao = Math.round(estatisticas.totalAcertos / totalRespostas * 100);
     }
 
-    document.getElementById("numero-desbloqueados").textContent = estatisticas.desbloqueados;
-    document.getElementById("numero-total-catalogo").textContent = "de " + estatisticas.totalCatalogo;
-    document.getElementById("numero-progresso").textContent = progresso + "%";
-    document.getElementById("numero-favoritos").textContent = estatisticas.favoritos;
-    document.getElementById("numero-quizzes").textContent = estatisticas.quizzes;
-    document.getElementById("numero-precisao").textContent = precisao + "%";
-    document.getElementById("numero-melhor").textContent = estatisticas.melhorPontuacao;
+    numero_desbloqueados.textContent = estatisticas.desbloqueados;
+    numero_total_catalogo.textContent = "de " + estatisticas.totalCatalogo;
+    numero_progresso.textContent = progresso + "%";
+    numero_favoritos.textContent = estatisticas.favoritos;
+    numero_quizzes.textContent = estatisticas.quizzes;
+    numero_precisao.textContent = precisao + "%";
+    numero_melhor.textContent = estatisticas.melhorPontuacao;
 }
 
-function mostrarVazio(idCanvas, idMensagem) {
-    document.getElementById(idCanvas).parentElement.style.display = "none";
-    document.getElementById(idMensagem).style.display = "block";
+function mostrarVazio(canvas, mensagem) {
+    canvas.parentElement.style.display = "none";
+    mensagem.style.display = "block";
 }
 
 function criarGraficoPontos(tentativas) {
     if (tentativas.length == 0) {
-        mostrarVazio("grafico-pontos", "vazio-pontos");
+        mostrarVazio(grafico_pontos, vazio_pontos);
         return;
     }
 
@@ -68,7 +68,7 @@ function criarGraficoPontos(tentativas) {
         pontos.push(tentativas[i].pontos);
     }
 
-    let ctx = document.getElementById("grafico-pontos").getContext("2d");
+    let ctx = grafico_pontos.getContext("2d");
     new Chart(ctx, {
         type: "line",
         data: {
@@ -90,11 +90,11 @@ function criarGraficoPontos(tentativas) {
 
 function criarGraficoAcertos(totalAcertos, totalErros) {
     if (totalAcertos + totalErros == 0) {
-        mostrarVazio("grafico-acertos", "vazio-acertos");
+        mostrarVazio(grafico_acertos, vazio_acertos);
         return;
     }
 
-    let ctx = document.getElementById("grafico-acertos").getContext("2d");
+    let ctx = grafico_acertos.getContext("2d");
     new Chart(ctx, {
         type: "pie",
         data: {
@@ -112,7 +112,7 @@ function criarGraficoAcertos(totalAcertos, totalErros) {
 
 function criarGraficoTipos(colecao) {
     if (colecao.length == 0) {
-        mostrarVazio("grafico-tipos", "vazio-tipos");
+        mostrarVazio(grafico_tipos, vazio_tipos);
         return;
     }
 
@@ -126,7 +126,7 @@ function criarGraficoTipos(colecao) {
         }
     }
 
-    let ctx = document.getElementById("grafico-tipos").getContext("2d");
+    let ctx = grafico_tipos.getContext("2d");
     new Chart(ctx, {
         type: "bar",
         data: {
@@ -156,9 +156,8 @@ function contarTipo(tipo, nomesTipos, quantidades) {
     }
 }
 
-function preencherMiniLista(lista, idDestino) {
-    let destino = document.getElementById(idDestino);
-    let molde = document.getElementById("molde-mini");
+function preencherMiniLista(lista, destino) {
+    let molde = molde_mini;
 
     for (let i = 0; i < lista.length; i++) {
         let item = molde.content.cloneNode(true);
@@ -170,14 +169,14 @@ function preencherMiniLista(lista, idDestino) {
 
 function mostrarUltimos(colecao) {
     if (colecao.length == 0) {
-        document.getElementById("vazio-ultimos").style.display = "block";
+        vazio_ultimos.style.display = "block";
         return;
     }
     let ultimos = [];
     for (let i = 0; i < colecao.length && i < 4; i++) {
         ultimos.push(colecao[i]);
     }
-    preencherMiniLista(ultimos, "lista-ultimos");
+    preencherMiniLista(ultimos, lista_ultimos);
 }
 
 function mostrarFavoritos(colecao) {
@@ -188,10 +187,10 @@ function mostrarFavoritos(colecao) {
         }
     }
     if (favoritos.length == 0) {
-        document.getElementById("vazio-favoritos").style.display = "block";
+        vazio_favoritos.style.display = "block";
         return;
     }
-    preencherMiniLista(favoritos, "lista-favoritos");
+    preencherMiniLista(favoritos, lista_favoritos);
 }
 
 if (validarSessao()) {

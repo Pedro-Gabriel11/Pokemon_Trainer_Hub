@@ -29,14 +29,14 @@ function carregarPokedex() {
             mostrarPokedex();
         })
         .catch(function () {
-            document.getElementById("mensagem-pokedex").textContent = "Não foi possível carregar a Pokédex.";
+            mensagem_pokedex.textContent = "Não foi possível carregar a Pokédex.";
         });
 }
 
 function mostrarPokedex() {
-    let grade = document.getElementById("grade-pokemon");
-    let molde = document.getElementById("molde-card");
-    let busca = document.getElementById("busca-pokemon").value.trim().toLowerCase();
+    let grade = grade_pokemon;
+    let molde = molde_card;
+    let busca = busca_pokemon.value.trim().toLowerCase();
     let quantidadeMostrada = 0;
     let quantidadeDescobertos = 0;
 
@@ -99,13 +99,13 @@ function mostrarPokedex() {
         quantidadeMostrada++;
     }
 
-    document.getElementById("contador-pokedex").textContent =
+    contador_pokedex.textContent =
         quantidadeDescobertos + " / " + listaPokemon.length + " descobertos";
 
     if (quantidadeMostrada == 0) {
-        document.getElementById("mensagem-pokedex").textContent = "Nenhum Pokémon descoberto com esse nome ou tipo.";
+        mensagem_pokedex.textContent = "Nenhum Pokémon descoberto com esse nome ou tipo.";
     } else {
-        document.getElementById("mensagem-pokedex").textContent = "";
+        mensagem_pokedex.textContent = "";
     }
 }
 
@@ -150,48 +150,48 @@ function alternarFavorito(idPokemon) {
                 pokemon.favorito = novoValor;
                 mostrarPokedex();
             } else {
-                document.getElementById("mensagem-pokedex").textContent = "Não foi possível alterar o favorito.";
+                mensagem_pokedex.textContent = "Não foi possível alterar o favorito.";
             }
         })
         .catch(function () {
-            document.getElementById("mensagem-pokedex").textContent = "Não foi possível conectar ao servidor.";
+            mensagem_pokedex.textContent = "Não foi possível conectar ao servidor.";
         });
 }
 
 function abrirDetalhes(idPokemon) {
     let pokemon = buscarPokemonPorId(idPokemon);
-    let imagem = document.getElementById("detalhe-imagem");
+    let imagem = detalhe_imagem;
 
-    document.getElementById("detalhe-numero").textContent = "Pokédex " + formatarNumero(pokemon.numero);
+    detalhe_numero.textContent = "Pokédex " + formatarNumero(pokemon.numero);
     imagem.src = "images/pokemon/" + pokemon.imagem;
 
     if (pokemon.desbloqueado == 1) {
         imagem.classList.remove("silhueta");
-        document.getElementById("detalhe-nome").textContent = pokemon.nome;
-        document.getElementById("detalhe-tipo1").textContent = pokemon.tipo1;
+        detalhe_nome.textContent = pokemon.nome;
+        detalhe_tipo1.textContent = pokemon.tipo1;
         if (pokemon.tipo2 != null) {
-            document.getElementById("detalhe-tipo2").textContent = pokemon.tipo2;
-            document.getElementById("detalhe-tipo2").style.display = "inline";
+            detalhe_tipo2.textContent = pokemon.tipo2;
+            detalhe_tipo2.style.display = "inline";
         } else {
-            document.getElementById("detalhe-tipo2").style.display = "none";
+            detalhe_tipo2.style.display = "none";
         }
-        document.getElementById("detalhe-categoria").textContent = pokemon.categoria;
-        document.getElementById("detalhe-altura").textContent = formatarAltura(pokemon.altura);
-        document.getElementById("detalhe-descricao").textContent = pokemon.descricao;
-        document.getElementById("detalhe-conteudo").style.display = "block";
-        document.getElementById("detalhe-bloqueado").style.display = "none";
+        detalhe_categoria.textContent = pokemon.categoria;
+        detalhe_altura.textContent = formatarAltura(pokemon.altura);
+        detalhe_descricao.textContent = pokemon.descricao;
+        detalhe_conteudo.style.display = "block";
+        detalhe_bloqueado.style.display = "none";
     } else {
         imagem.classList.add("silhueta");
-        document.getElementById("detalhe-nome").textContent = "Pokémon não descoberto";
-        document.getElementById("detalhe-conteudo").style.display = "none";
-        document.getElementById("detalhe-bloqueado").style.display = "block";
+        detalhe_nome.textContent = "Pokémon não descoberto";
+        detalhe_conteudo.style.display = "none";
+        detalhe_bloqueado.style.display = "block";
     }
 
-    document.getElementById("detalhes-pokemon").showModal();
+    detalhes_pokemon.showModal();
 }
 
 function fecharDetalhes() {
-    document.getElementById("detalhes-pokemon").close();
+    detalhes_pokemon.close();
 }
 
 if (validarSessao()) {

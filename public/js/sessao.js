@@ -1,7 +1,7 @@
 function atualizarMenu() {
-    let menuVisitante = document.getElementById("menu-visitante");
-    let menuTreinador = document.getElementById("menu-treinador");
-    let menuUsuario = document.getElementById("menu-usuario");
+    let menuVisitante = menu_visitante;
+    let menuTreinador = menu_treinador;
+    let menuUsuario = menu_usuario;
 
     if (sessionStorage.ID_TREINADOR != undefined) {
         menuVisitante.style.display = "none";

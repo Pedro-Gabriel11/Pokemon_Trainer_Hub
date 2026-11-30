@@ -61,12 +61,12 @@ function validarSenha(senha, confirmacao) {
 }
 
 function cadastrar() {
-    let nome = document.getElementById("input-nome").value.trim();
-    let usuario = document.getElementById("input-usuario").value.trim();
-    let email = document.getElementById("input-email").value.trim();
-    let senha = document.getElementById("input-senha").value;
-    let confirmacao = document.getElementById("input-confirmacao").value;
-    let mensagem = document.getElementById("mensagem-cadastro");
+    let nome = ipt_nome.value.trim();
+    let usuario = ipt_usuario.value.trim();
+    let email = ipt_email.value.trim();
+    let senha = ipt_senha.value;
+    let confirmacao = ipt_confirmacao.value;
+    let mensagem = mensagem_cadastro;
 
     let erro = "";
     if (nome == "") {

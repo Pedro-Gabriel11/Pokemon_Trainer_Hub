@@ -1,7 +1,7 @@
 function entrar() {
-    let conta = document.getElementById("input-conta").value;
-    let senha = document.getElementById("input-senha").value;
-    let mensagem = document.getElementById("mensagem-login");
+    let conta = ipt_conta.value;
+    let senha = ipt_senha.value;
+    let mensagem = mensagem_login;
 
     if (conta == "" || senha == "") {
         mensagem.textContent = "Informe seu e-mail ou nome de treinador e sua senha.";

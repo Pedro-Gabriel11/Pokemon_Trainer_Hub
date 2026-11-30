@@ -4,7 +4,7 @@ body { background: var(--petroleo); }
 .page-wrap .muted { color: #bfd6da; }
 .page-wrap .eyebrow { color: var(--mostarda); }
 
-#contador-pokedex { padding: 14px 20px; font-family: "Fredoka", Arial, sans-serif; font-size: 18px; font-weight: 600; }
+#contador_pokedex { padding: 14px 20px; font-family: "Fredoka", Arial, sans-serif; font-size: 18px; font-weight: 600; }
 
 .toolbar { margin: 24px 0 14px; }
 .search-input { max-width: 420px; }
@@ -12,7 +12,7 @@ body { background: var(--petroleo); }
 .filter-chip { padding: 7px 14px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .12); color: var(--creme); cursor: pointer; font-size: 13px; font-weight: 800; }
 .filter-chip:hover { background: rgba(255, 255, 255, .25); }
 .filter-chip.active { background: var(--turquesa); color: var(--branco); }
-#mensagem-pokedex { color: var(--creme); }
+#mensagem_pokedex { color: var(--creme); }
 
 .pokemon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
@@ -30,11 +30,11 @@ body { background: var(--petroleo); }
 .favorite-btn { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--branco); color: #b9c7cb; cursor: pointer; font-size: 19px; }
 .favorite-btn.selected { color: var(--coral); }
 
-#detalhes-pokemon { width: min(520px, calc(100% - 30px)); }
-#detalhes-pokemon::backdrop { background: rgba(20, 58, 71, .7); }
+#detalhes_pokemon { width: min(520px, calc(100% - 30px)); }
+#detalhes_pokemon::backdrop { background: rgba(20, 58, 71, .7); }
 .detalhe-imagem { display: block; width: 180px; height: 180px; margin: 0 auto 6px; object-fit: contain; }
-#detalhe-nome { margin-bottom: 8px; }
-#detalhe-descricao { line-height: 1.6; }
+#detalhe_nome { margin-bottom: 8px; }
+#detalhe_descricao { line-height: 1.6; }
 .detalhe-fonte { font-size: 12px; }
 
 @media (max-width: 850px) {

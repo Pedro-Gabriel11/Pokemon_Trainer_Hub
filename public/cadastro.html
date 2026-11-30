@@ -17,8 +17,8 @@
         <a href="/painel.html">Painel</a>
         <a href="/pokedex.html">Pokédex</a>
         <a href="/quiz.html">Quiz</a>
-        <span id="menu-visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html" aria-current="page">Começar</a></span>
-        <span id="menu-treinador" style="display:none"><span class="nav-user" id="menu-usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
+        <span id="menu_visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html" aria-current="page">Começar</a></span>
+        <span id="menu_treinador" style="display:none"><span class="nav-user" id="menu_usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
       </nav>
     </div>
   </header>
@@ -37,26 +37,26 @@
         <div class="form-grid">
           <label class="field field-full">
             <span>Seu nome</span>
-            <input id="input-nome" type="text" maxlength="80" placeholder="Como devemos chamar você?">
+            <input id="ipt_nome" type="text" maxlength="80" placeholder="Como devemos chamar você?">
           </label>
           <label class="field">
             <span>Nome de treinador</span>
-            <input id="input-usuario" type="text" maxlength="30" placeholder="treinador_alola">
+            <input id="ipt_usuario" type="text" maxlength="30" placeholder="treinador_alola">
           </label>
           <label class="field">
             <span>E-mail</span>
-            <input id="input-email" type="text" maxlength="100" placeholder="voce@email.com">
+            <input id="ipt_email" type="text" maxlength="100" placeholder="voce@email.com">
           </label>
           <label class="field">
             <span>Senha</span>
-            <input id="input-senha" type="password" maxlength="50" placeholder="Ex.: Rowlet@722">
+            <input id="ipt_senha" type="password" maxlength="50" placeholder="Ex.: Rowlet@722">
           </label>
           <label class="field">
             <span>Confirmar senha</span>
-            <input id="input-confirmacao" type="password" maxlength="50" placeholder="Repita sua senha">
+            <input id="ipt_confirmacao" type="password" maxlength="50" placeholder="Repita sua senha">
           </label>
           <p class="dica-senha field-full">A senha precisa ter pelo menos 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial (ex.: ! @ #).</p>
-          <p class="form-note field-full" id="mensagem-cadastro"></p>
+          <p class="form-note field-full" id="mensagem_cadastro"></p>
           <button class="btn field-full" onclick="cadastrar()">Criar conta de treinador</button>
         </div>
 

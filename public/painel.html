@@ -17,8 +17,8 @@
         <a href="/painel.html" aria-current="page">Painel</a>
         <a href="/pokedex.html">Pokédex</a>
         <a href="/quiz.html">Quiz</a>
-        <span id="menu-visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
-        <span id="menu-treinador" style="display:none"><span class="nav-user" id="menu-usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
+        <span id="menu_visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
+        <span id="menu_treinador" style="display:none"><span class="nav-user" id="menu_usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
       </nav>
     </div>
   </header>
@@ -27,8 +27,8 @@
     <section class="page-intro">
       <div>
         <p class="eyebrow">Painel do treinador</p>
-        <h1>Aloha, <span id="painel-nome"></span>!</h1>
-        <p class="muted" id="painel-usuario"></p>
+        <h1>Aloha, <span id="painel_nome"></span>!</h1>
+        <p class="muted" id="painel_usuario"></p>
       </div>
       <div class="acoes-painel">
         <a class="btn" href="/quiz.html">Iniciar novo quiz</a>
@@ -36,52 +36,52 @@
       </div>
     </section>
 
-    <p class="form-note" id="mensagem-painel"></p>
+    <p class="form-note" id="mensagem_painel"></p>
 
     <section class="stats-grid">
-      <article class="stat-card"><small>Desbloqueados</small><strong id="numero-desbloqueados">0</strong><small id="numero-total-catalogo"></small></article>
-      <article class="stat-card"><small>Progresso da Pokédex</small><strong id="numero-progresso">0%</strong></article>
-      <article class="stat-card"><small>Favoritos</small><strong id="numero-favoritos">0</strong></article>
-      <article class="stat-card"><small>Quizzes jogados</small><strong id="numero-quizzes">0</strong></article>
-      <article class="stat-card"><small>Precisão geral</small><strong id="numero-precisao">0%</strong></article>
-      <article class="stat-card"><small>Melhor pontuação</small><strong id="numero-melhor">0</strong></article>
+      <article class="stat-card"><small>Desbloqueados</small><strong id="numero_desbloqueados">0</strong><small id="numero_total_catalogo"></small></article>
+      <article class="stat-card"><small>Progresso da Pokédex</small><strong id="numero_progresso">0%</strong></article>
+      <article class="stat-card"><small>Favoritos</small><strong id="numero_favoritos">0</strong></article>
+      <article class="stat-card"><small>Quizzes jogados</small><strong id="numero_quizzes">0</strong></article>
+      <article class="stat-card"><small>Precisão geral</small><strong id="numero_precisao">0%</strong></article>
+      <article class="stat-card"><small>Melhor pontuação</small><strong id="numero_melhor">0</strong></article>
     </section>
 
     <div class="dashboard-grid">
       <section class="panel">
         <h2>Pontos nas últimas partidas</h2>
         <p>Até 8 partidas, da mais antiga para a mais recente</p>
-        <div class="area-grafico"><canvas id="grafico-pontos"></canvas></div>
-        <p class="grafico-vazio" id="vazio-pontos">Jogue seu primeiro quiz para ver sua evolução.</p>
+        <div class="area-grafico"><canvas id="grafico_pontos"></canvas></div>
+        <p class="grafico-vazio" id="vazio_pontos">Jogue seu primeiro quiz para ver sua evolução.</p>
       </section>
       <section class="panel">
         <h2>Acertos x Erros</h2>
         <p>Somando todas as partidas</p>
-        <div class="area-grafico"><canvas id="grafico-acertos"></canvas></div>
-        <p class="grafico-vazio" id="vazio-acertos">Ainda não há respostas registradas.</p>
+        <div class="area-grafico"><canvas id="grafico_acertos"></canvas></div>
+        <p class="grafico-vazio" id="vazio_acertos">Ainda não há respostas registradas.</p>
       </section>
       <section class="panel painel-largo">
         <h2>Pokémon por tipo</h2>
         <p>Quantos Pokémon de cada tipo você já desbloqueou</p>
-        <div class="area-grafico"><canvas id="grafico-tipos"></canvas></div>
-        <p class="grafico-vazio" id="vazio-tipos">Os tipos aparecem quando você desbloquear Pokémon.</p>
+        <div class="area-grafico"><canvas id="grafico_tipos"></canvas></div>
+        <p class="grafico-vazio" id="vazio_tipos">Os tipos aparecem quando você desbloquear Pokémon.</p>
       </section>
 
       <section class="panel">
         <h2>Últimos desbloqueios</h2>
-        <div class="recent-grid" id="lista-ultimos"></div>
-        <p class="grafico-vazio" id="vazio-ultimos">Seus novos companheiros aparecerão aqui.</p>
+        <div class="recent-grid" id="lista_ultimos"></div>
+        <p class="grafico-vazio" id="vazio_ultimos">Seus novos companheiros aparecerão aqui.</p>
         <p><a class="btn btn-small btn-dark" href="/pokedex.html">Ver Pokédex</a></p>
       </section>
       <section class="panel">
         <h2>Favoritos</h2>
-        <div class="recent-grid" id="lista-favoritos"></div>
-        <p class="grafico-vazio" id="vazio-favoritos">Marque Pokémon como favoritos na sua Pokédex.</p>
+        <div class="recent-grid" id="lista_favoritos"></div>
+        <p class="grafico-vazio" id="vazio_favoritos">Marque Pokémon como favoritos na sua Pokédex.</p>
       </section>
     </div>
   </main>
 
-  <template id="molde-mini">
+  <template id="molde_mini">
     <div class="mini-pokemon">
       <img class="mini-imagem" alt="">
       <strong class="mini-nome"></strong>

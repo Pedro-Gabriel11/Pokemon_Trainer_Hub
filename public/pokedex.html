@@ -17,8 +17,8 @@
         <a href="/painel.html">Painel</a>
         <a href="/pokedex.html" aria-current="page">Pokédex</a>
         <a href="/quiz.html">Quiz</a>
-        <span id="menu-visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
-        <span id="menu-treinador" style="display:none"><span class="nav-user" id="menu-usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
+        <span id="menu_visitante"><a href="/login.html">Entrar</a> <a class="nav-cta" href="/cadastro.html">Começar</a></span>
+        <span id="menu_treinador" style="display:none"><span class="nav-user" id="menu_usuario"></span> <button class="nav-logout" onclick="sair()">Sair</button></span>
       </nav>
     </div>
   </header>
@@ -30,11 +30,11 @@
         <h1>Minha Pokédex</h1>
         <p class="muted">Acerte perguntas no quiz para descobrir cada Pokémon de Alola.</p>
       </div>
-      <strong class="panel" id="contador-pokedex">Carregando...</strong>
+      <strong class="panel" id="contador_pokedex">Carregando...</strong>
     </div>
 
     <div class="toolbar">
-      <input class="search-input" id="busca-pokemon" type="text" placeholder="Buscar Pokémon descoberto pelo nome..." oninput="mostrarPokedex()">
+      <input class="search-input" id="busca_pokemon" type="text" placeholder="Buscar Pokémon descoberto pelo nome..." oninput="mostrarPokedex()">
     </div>
 
     <div class="filter-list">
@@ -59,11 +59,11 @@
       <button class="filter-chip" onclick="filtrarPorTipo('Fada')">Fada</button>
     </div>
 
-    <p class="form-note" id="mensagem-pokedex"></p>
-    <section class="pokemon-grid" id="grade-pokemon"></section>
+    <p class="form-note" id="mensagem_pokedex"></p>
+    <section class="pokemon-grid" id="grade_pokemon"></section>
   </main>
 
-  <template id="molde-card">
+  <template id="molde_card">
     <article class="pokemon-card">
       <button class="card-abrir">
         <div class="pokemon-art">
@@ -81,20 +81,20 @@
     </article>
   </template>
 
-  <dialog id="detalhes-pokemon" class="form-card">
-    <p class="eyebrow" id="detalhe-numero"></p>
-    <img id="detalhe-imagem" class="detalhe-imagem" alt="">
-    <h2 id="detalhe-nome"></h2>
-    <div id="detalhe-conteudo">
+  <dialog id="detalhes_pokemon" class="form-card">
+    <p class="eyebrow" id="detalhe_numero"></p>
+    <img id="detalhe_imagem" class="detalhe-imagem" alt="">
+    <h2 id="detalhe_nome"></h2>
+    <div id="detalhe_conteudo">
       <div class="type-tags">
-        <span class="type-tag" id="detalhe-tipo1"></span>
-        <span class="type-tag" id="detalhe-tipo2"></span>
+        <span class="type-tag" id="detalhe_tipo1"></span>
+        <span class="type-tag" id="detalhe_tipo2"></span>
       </div>
-      <p><strong id="detalhe-categoria"></strong> · Altura: <span id="detalhe-altura"></span></p>
-      <p id="detalhe-descricao"></p>
+      <p><strong id="detalhe_categoria"></strong> · Altura: <span id="detalhe_altura"></span></p>
+      <p id="detalhe_descricao"></p>
       <p class="muted detalhe-fonte">Descrição: tradução livre da Pokédex oficial (Pokémon Moon; quando não existe, Ultra Moon ou Let's Go).</p>
     </div>
-    <p class="muted" id="detalhe-bloqueado">Acerte este Pokémon no quiz para descobri-lo.</p>
+    <p class="muted" id="detalhe_bloqueado">Acerte este Pokémon no quiz para descobri-lo.</p>
     <button class="btn btn-dark btn-small" onclick="fecharDetalhes()">Fechar</button>
   </dialog>
 
