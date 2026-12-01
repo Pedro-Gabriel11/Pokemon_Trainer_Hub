@@ -30,7 +30,15 @@
 
 ## Sobre o projeto
 
-> _A preencher: a conexão entre Pokémon e a minha trajetória._
+Pokémon me acompanha desde criança. Por volta de 2010, eu assistia ao anime na TV aberta e jogava
+Fire Red e Emerald em emuladores com o meu primo, e foi aí que escolhi o meu favorito até hoje: o
+Gliscor. Mexer com emuladores ainda criança também foi o meu primeiro contato de verdade com tecnologia.
+
+Em 2016, ganhei de Natal um Nintendo 3DS com o **Pokémon Moon**, o primeiro jogo que joguei de forma
+oficial, perto do nascimento do meu irmão, que hoje também é fã de Pokémon por minha causa. Por isso o
+site é ambientado em Alola e as descrições da Pokédex vêm do Pokémon Moon. Pokémon é o meu lado criança
+que sempre vai morar dentro de mim, e este projeto foi a forma de juntar essa paixão com o que estou
+aprendendo em ADS.
 
 ### O tema
 
@@ -224,6 +232,17 @@ Abaixo estão os principais pedidos que fiz, em ordem, com o texto organizado e 
 | 14 | Tirar "Minha história" do menu, já que tudo passou a ficar na mesma página. | Decisão minha. |
 | 15 | Diminuir o quiz para 5 perguntas, porque cada partida estava demorando muito. | Testei o quiz e decidi pelo tamanho menor. |
 | 16 | Montar este diário de prompts e um plano de preparação para a apresentação. | Pedido meu para documentar o processo. |
+
+### 30/11 — banco na VM, documentação e ajustes finais
+
+| # | O que eu pedi | Minha participação |
+|---|---|---|
+| 17 | Configurar o banco do projeto em uma VM Linux (Lubuntu no VirtualBox), com um usuário próprio para o projeto. | Executei os comandos na VM, resolvi os erros de acesso que apareceram e testei a conexão pelo Workbench e pelo site. |
+| 18 | Montar a documentação do projeto usando a documentação de um colega como modelo. | Enviei o modelo, revisei o texto e preenchi meus dados, as datas e o planejamento. |
+| 19 | Me fazer perguntas sobre a minha história com Pokémon para escrever o contexto e a parte socioemocional. | Respondi contando a minha história e escolhi os valores e os agradecimentos. |
+| 20 | Remover a seção "Minha história" da página inicial. | Decisão minha: a história será contada nos slides, e a seção ainda estava com textos de exemplo. |
+| 21 | Avaliar quais ODS se relacionam com o projeto. | Propus a ODS 3 e as ODS 14 e 15. Ficou a ODS 3 como principal e as 14 e 15 como valores da franquia. |
+| 22 | Preencher o "Sobre o projeto" e atualizar este diário. | Pedido meu. |
 
 ---
 
