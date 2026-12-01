@@ -65,7 +65,7 @@ Pokémon na sua Pokédex pessoal. Esse uso gera os dados que alimentam os gráfi
 | **Login** (`login.html`) | Entrada por e-mail ou nome de treinador |
 | **Quiz** (`quiz.html`) | 5 perguntas por partida: 3 de silhueta e 2 de curiosidade. Cada acerto desbloqueia o Pokémon |
 | **Pokédex** (`pokedex.html`) | Os 118 Pokémon com busca, filtro por tipo, silhuetas dos não descobertos, detalhes e favoritos |
-| **Painel** (`painel.html`) | Números do treinador e 3 gráficos (Chart.js): pontos por partida (linha), acertos x erros (pizza) e Pokémon por tipo (barras) |
+| **Painel** (`painel.html`) | 3 indicadores (Pokédex com barra de progresso, quizzes jogados e precisão geral) e 2 gráficos (Chart.js): Pokémon por tipo (barras) e pontos por partida (linha) |
 
 **Catálogo:** 118 entradas — as 88 espécies da Geração VII (#722 a #809), 12 formas alternativas da
 própria geração (Oricorio, Lycanroc, Wishiwashi, Minior, Mimikyu, Necrozma, Magearna) e as 18 formas de Alola.
@@ -243,6 +243,7 @@ Abaixo estão os principais pedidos que fiz, em ordem, com o texto organizado e 
 | 20 | Remover a seção "Minha história" da página inicial. | Decisão minha: a história será contada nos slides, e a seção ainda estava com textos de exemplo. |
 | 21 | Avaliar quais ODS se relacionam com o projeto. | Propus a ODS 3 e as ODS 14 e 15. Ficou a ODS 3 como principal e as 14 e 15 como valores da franquia. |
 | 22 | Preencher o "Sobre o projeto" e atualizar este diário. | Pedido meu. |
+| 23 | Simplificar o painel: de 6 para 3 indicadores e de 3 para 2 gráficos. | Decisão minha: juntei desbloqueados com o progresso, tirei favoritos, melhor pontuação (que logo chega a 500 e não muda mais) e o gráfico de acertos x erros, e deixei o gráfico de tipos em destaque. |
 
 ---
 

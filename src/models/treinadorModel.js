@@ -30,7 +30,7 @@ function contarCatalogo() {
 
 function buscarResumoColecao(idTreinador) {
     let instrucaoSql = `
-        SELECT COUNT(fk_pokemon) AS desbloqueados, SUM(favorito) AS favoritos
+        SELECT COUNT(fk_pokemon) AS desbloqueados
         FROM colecao WHERE fk_treinador = ?
     `;
     return database.executar(instrucaoSql, [idTreinador]);
@@ -39,7 +39,7 @@ function buscarResumoColecao(idTreinador) {
 function buscarResumoTentativas(idTreinador) {
     let instrucaoSql = `
         SELECT COUNT(id) AS quizzes, SUM(acertos) AS totalAcertos,
-               SUM(erros) AS totalErros, MAX(pontos) AS melhorPontuacao
+               SUM(erros) AS totalErros
         FROM tentativa WHERE fk_treinador = ?
     `;
     return database.executar(instrucaoSql, [idTreinador]);

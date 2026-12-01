@@ -4,15 +4,19 @@
 .stat-card { padding: 18px 20px; border: 0; border-radius: 16px; box-shadow: 0 6px 0 var(--turquesa); }
 .stat-card small { display: block; color: var(--texto-suave); font-size: 13px; font-weight: 800; }
 .stat-card strong { display: block; margin-top: 4px; color: var(--petroleo); font-family: "Fredoka", Arial, sans-serif; font-size: 34px; font-weight: 600; }
+.stat-total { color: var(--texto-suave); font-size: 20px; }
+.barra-progresso { height: 10px; margin: 8px 0 6px; border-radius: 10px; background: var(--creme); }
+.barra-preenchida { width: 0; height: 100%; border-radius: 10px; background: var(--mostarda); }
 
 .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .painel-largo { grid-column: 1 / -1; }
 .dashboard-grid .panel { border: 0; border-radius: 16px; box-shadow: 0 6px 0 var(--linha); }
 
 .area-grafico { position: relative; height: 260px; margin-top: 14px; }
+.grafico-destaque { height: 320px; }
 .grafico-vazio { display: none; margin-top: 14px; padding: 28px 17px; border: 2px dashed var(--linha); border-radius: 14px; color: var(--texto-suave); font-weight: 800; text-align: center; }
 
 @media (max-width: 850px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 12px; }
   .dashboard-grid { grid-template-columns: 1fr; }
 }

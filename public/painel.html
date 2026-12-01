@@ -39,32 +39,28 @@
     <p class="form-note" id="mensagem_painel"></p>
 
     <section class="stats-grid">
-      <article class="stat-card"><small>Desbloqueados</small><strong id="numero_desbloqueados">0</strong><small id="numero_total_catalogo"></small></article>
-      <article class="stat-card"><small>Progresso da Pokédex</small><strong id="numero_progresso">0%</strong></article>
-      <article class="stat-card"><small>Favoritos</small><strong id="numero_favoritos">0</strong></article>
+      <article class="stat-card">
+        <small>Pokédex</small>
+        <strong><span id="numero_desbloqueados">0</span> <span class="stat-total" id="numero_total_catalogo"></span></strong>
+        <div class="barra-progresso"><div class="barra-preenchida" id="barra_progresso"></div></div>
+        <small id="numero_progresso">0% completa</small>
+      </article>
       <article class="stat-card"><small>Quizzes jogados</small><strong id="numero_quizzes">0</strong></article>
       <article class="stat-card"><small>Precisão geral</small><strong id="numero_precisao">0%</strong></article>
-      <article class="stat-card"><small>Melhor pontuação</small><strong id="numero_melhor">0</strong></article>
     </section>
 
     <div class="dashboard-grid">
-      <section class="panel">
+      <section class="panel painel-largo">
+        <h2>Pokémon por tipo</h2>
+        <p>Quantos Pokémon de cada tipo você já desbloqueou</p>
+        <div class="area-grafico grafico-destaque"><canvas id="grafico_tipos"></canvas></div>
+        <p class="grafico-vazio" id="vazio_tipos">Os tipos aparecem quando você desbloquear Pokémon.</p>
+      </section>
+      <section class="panel painel-largo">
         <h2>Pontos nas últimas partidas</h2>
         <p>Até 8 partidas, da mais antiga para a mais recente</p>
         <div class="area-grafico"><canvas id="grafico_pontos"></canvas></div>
         <p class="grafico-vazio" id="vazio_pontos">Jogue seu primeiro quiz para ver sua evolução.</p>
-      </section>
-      <section class="panel">
-        <h2>Acertos x Erros</h2>
-        <p>Somando todas as partidas</p>
-        <div class="area-grafico"><canvas id="grafico_acertos"></canvas></div>
-        <p class="grafico-vazio" id="vazio_acertos">Ainda não há respostas registradas.</p>
-      </section>
-      <section class="panel painel-largo">
-        <h2>Pokémon por tipo</h2>
-        <p>Quantos Pokémon de cada tipo você já desbloqueou</p>
-        <div class="area-grafico"><canvas id="grafico_tipos"></canvas></div>
-        <p class="grafico-vazio" id="vazio_tipos">Os tipos aparecem quando você desbloquear Pokémon.</p>
       </section>
 
       <section class="panel">

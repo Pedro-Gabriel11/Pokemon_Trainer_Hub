@@ -1,7 +1,6 @@
 let corPetroleo = "#1d4e5f";
 let corCoral = "#d9534f";
 let corTurquesa = "#2ec4b6";
-let corMostarda = "#e9b44c";
 
 function carregarPainel() {
     painel_nome.textContent = sessionStorage.NOME_TREINADOR;
@@ -17,7 +16,6 @@ function carregarPainel() {
         .then(function (dados) {
             mostrarNumeros(dados.estatisticas);
             criarGraficoPontos(dados.tentativas);
-            criarGraficoAcertos(dados.estatisticas.totalAcertos, dados.estatisticas.totalErros);
             criarGraficoTipos(dados.colecao);
             mostrarUltimos(dados.colecao);
             mostrarFavoritos(dados.colecao);
@@ -41,11 +39,10 @@ function mostrarNumeros(estatisticas) {
 
     numero_desbloqueados.textContent = estatisticas.desbloqueados;
     numero_total_catalogo.textContent = "de " + estatisticas.totalCatalogo;
-    numero_progresso.textContent = progresso + "%";
-    numero_favoritos.textContent = estatisticas.favoritos;
+    numero_progresso.textContent = progresso + "% completa";
+    barra_progresso.style.width = progresso + "%";
     numero_quizzes.textContent = estatisticas.quizzes;
     numero_precisao.textContent = precisao + "%";
-    numero_melhor.textContent = estatisticas.melhorPontuacao;
 }
 
 function mostrarVazio(canvas, mensagem) {
@@ -84,28 +81,6 @@ function criarGraficoPontos(tentativas) {
         options: {
             maintainAspectRatio: false,
             scales: { y: { min: 0, suggestedMax: 500 } }
-        }
-    });
-}
-
-function criarGraficoAcertos(totalAcertos, totalErros) {
-    if (totalAcertos + totalErros == 0) {
-        mostrarVazio(grafico_acertos, vazio_acertos);
-        return;
-    }
-
-    let ctx = grafico_acertos.getContext("2d");
-    new Chart(ctx, {
-        type: "pie",
-        data: {
-            labels: ["Acertos", "Erros"],
-            datasets: [{
-                data: [totalAcertos, totalErros],
-                backgroundColor: [corTurquesa, corCoral]
-            }]
-        },
-        options: {
-            maintainAspectRatio: false
         }
     });
 }

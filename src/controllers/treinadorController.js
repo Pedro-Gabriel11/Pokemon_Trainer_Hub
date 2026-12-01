@@ -106,14 +106,12 @@ function painel(req, res) {
         })
         .then(function (resultado) {
             resposta.estatisticas.desbloqueados = numeroOuZero(resultado[0].desbloqueados);
-            resposta.estatisticas.favoritos = numeroOuZero(resultado[0].favoritos);
             return treinadorModel.buscarResumoTentativas(idTreinador);
         })
         .then(function (resultado) {
             resposta.estatisticas.quizzes = numeroOuZero(resultado[0].quizzes);
             resposta.estatisticas.totalAcertos = numeroOuZero(resultado[0].totalAcertos);
             resposta.estatisticas.totalErros = numeroOuZero(resultado[0].totalErros);
-            resposta.estatisticas.melhorPontuacao = numeroOuZero(resultado[0].melhorPontuacao);
             return treinadorModel.buscarTentativas(idTreinador);
         })
         .then(function (resultado) {
