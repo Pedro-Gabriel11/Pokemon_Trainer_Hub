@@ -16,6 +16,7 @@
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
 
 [Sobre](#sobre-o-projeto) •
+[Objetivos](#objetivos) •
 [Funcionalidades](#funcionalidades) •
 [Arquitetura](#arquitetura) •
 [Banco de dados](#banco-de-dados) •
@@ -56,6 +57,15 @@ Pokémon na sua Pokédex pessoal. Esse uso gera os dados que alimentam os gráfi
 
 ---
 
+## Objetivos
+
+- Criar uma plataforma onde o visitante vira um treinador e interage com o site, em vez de só ler informações.
+- Transformar essa interação (quiz e Pokédex) em dados guardados no banco de dados.
+- Mostrar esses dados em um painel com indicadores e gráficos sobre a jornada de cada treinador.
+- Juntar um tema que faz parte da minha vida com os conteúdos do 1º semestre de ADS na SPTech: HTML, CSS, JavaScript, Node.js e MySQL.
+
+---
+
 ## Funcionalidades
 
 | Página | O que faz |
@@ -91,7 +101,7 @@ app.js                    servidor Express e variáveis de ambiente
 │   ├── css/pages/        um arquivo por página
 │   ├── js/sessao.js      menu e controle de sessão (sessionStorage)
 │   ├── js/pages/         um script por página
-│   └── images/           imagens dos Pokémon e fotos da história
+│   └── images/           imagens dos Pokémon
 ```
 
 **Por que separar assim:** a rota só diz qual endereço existe, o controller cuida das regras e da
@@ -117,6 +127,50 @@ Banco próprio: `pokemon_trainer_hub`, com 4 tabelas.
 | `pokemon` | o catálogo de 118 Pokémon (`tipo2` pode ser `NULL`) |
 | `colecao` | quais Pokémon cada treinador desbloqueou e favoritou (chave primária composta `fk_treinador` + `fk_pokemon`) |
 | `tentativa` | cada partida do quiz: acertos, erros, pontos e data |
+
+```mermaid
+erDiagram
+    treinador ||--o{ colecao : desbloqueia
+    pokemon ||--o{ colecao : aparece_em
+    treinador ||--o{ tentativa : joga
+    treinador {
+        int id PK
+        varchar nome
+        varchar usuario UK
+        varchar email UK
+        varchar senha
+        datetime dt_cadastro
+    }
+    pokemon {
+        int id PK
+        int numero
+        varchar nome
+        varchar tipo1
+        varchar tipo2
+        varchar categoria
+        varchar descricao
+        decimal altura
+        varchar imagem
+    }
+    colecao {
+        int fk_treinador PK, FK
+        int fk_pokemon PK, FK
+        int favorito
+        datetime dt_desbloqueio
+    }
+    tentativa {
+        int id PK
+        int fk_treinador FK
+        int acertos
+        int erros
+        int pontos
+        datetime dt_tentativa
+    }
+```
+
+Um treinador pode desbloquear vários Pokémon, e um Pokémon pode estar na coleção de vários treinadores
+(relação N:N). A tabela `colecao` faz essa ligação, e a chave primária composta impede que o mesmo
+Pokémon seja desbloqueado duas vezes pelo mesmo treinador. Já cada treinador pode jogar várias partidas (1:N).
 
 As perguntas do quiz não ficam no banco: as de silhueta são montadas a partir do catálogo, e as de
 curiosidade ficam em um vetor no `quiz.js`.
@@ -205,7 +259,7 @@ Abaixo estão os principais pedidos que fiz, em ordem, com o texto organizado e 
 
 | # | O que eu pedi | Minha participação |
 |---|---|---|
-| 1 | Prtótipo so site com Figma | Utilizei a plataforma do Figma para realizar o primeiro protótipo e esboço do projeto, focando mais na parte visual do site. |
+| 1 | Protótipo do site com Figma | Utilizei a plataforma do Figma para realizar o primeiro protótipo e esboço do projeto, focando mais na parte visual do site. |
 
 ### 22/11 — avaliação, planejamento e refatoração
 
