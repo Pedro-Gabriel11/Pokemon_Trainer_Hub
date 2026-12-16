@@ -183,8 +183,8 @@ curiosidade ficam em um vetor no `quiz.js`.
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/Pedro-Gabriel11/Projeto-Individual---Pedro-Gabriel.git
-cd Projeto-Individual---Pedro-Gabriel
+git clone https://github.com/Pedro-Gabriel11/Pokemon_Trainer_Hub.git
+cd Pokemon_Trainer_Hub
 
 # 2. Instalar as dependências
 npm install
